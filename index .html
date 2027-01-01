@@ -14,20 +14,9 @@ const status = document.getElementById('status');
   recognition.onresult = (event) => {
     const text = event.results[0][0].transcript;
     status.innerText = "أنت: " + text;
- generateReply(text).
 async function generateReply(text) {
-  status.innerText = "جالس أفكر...";
-  try {
-    const response = await fetch('YOUR_API_ENDPOINT', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
-    });
-    const data = await response.json();
-    speak(data.reply);
-  } catch (error) {
-    speak("عذراً، حصل خطأ في الاتصال.");
-  }
+  status.innerText = "echo: " + text;
+  speak("You said: " + text);
 }
   };
 
