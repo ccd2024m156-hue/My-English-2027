@@ -1,36 +1,42 @@
- <!DOCTYPE html>
- <html>
- <head>
- <body>
-      <h1>مرحبا  بك في تعلم الإنجليزية</h1>.
-<p>اختر الكلمة الصحيحة</p>
-<button id="start-btn">تحدث معي</button>
-<p id="status"></p>
-<script>
-const btn = document.getElementById('start-btn');
-const status = document.getElementById('status');
-  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>تعلم الإنجليزية</title>
+</head>
+<body>
 
-  recognition.onresult = (event) => {
-    const text = event.results[0][0].transcript;
-    status.innerText = "أنت: " + text;
-async function generateReply(text) {
-  status.innerText = "echo: " + text;
-  speak("You said: " + text);
-}
-  };
+  <h1>مرحباً بك في تعلم الإنجليزية</h1>
+  <p>اختر الكلمة المعبرة</p>
+  <button id="start-btn">تحدث معي</button>
+  <p id="status"></p>
 
-  btn.addEventListener('click', () => {
-    recognition.start();
-    status.innerText = "جالس أسمعك...";
-  });
+  <script>
+    const btn = document.getElementById('start-btn');
+    const status = document.getElementById('status');
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
 
-  function speak(text) {
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ar-SA';
-    window.speechSynthesis.speak(utterance);
-  }
- </body>
- </html>
+    recognition.onresult = (event) => {
+      const text = event.results[0][0].transcript;
+      status.innerText = "أنت: " + text;
+      generateReply(text);
+    };
 
+    async function generateReply(text) {
+      status.innerText = "echo: " + text;
+      speak("You said: " + text);
+    }
 
+    btn.addEventListener('click', () => {
+      recognition.start();
+      status.innerText = "...جالس أسمعك...";
+    });
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ar-SA';
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
